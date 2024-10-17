@@ -32,6 +32,6 @@ La guida fa riferimento all'utilizzo di AWS in lingua italiana.
 1.  Su `Funzione Lambda` scegliere la funzione creata in precedenza. 
 1. Lasciare il resto nelle impostazioni di default e cliccare `Crea metodo`. 
 1. Creato il metodo procedere cliccando `Implementa API`. 
-1. In `Fase` selezionare `Nuova fase`, scegliere un nome per la fase e cliccare `Distribuire`
-
+1. In `Fase` selezionare `Nuova fase`, scegliere un nome per la fase e cliccare `Distribuire`. 
+Dopo aver implementato l'api possiamo vedere l'url dell'endpoint in `Dettaglio fase` --> `Richiama URL`
 
