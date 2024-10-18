@@ -16,7 +16,8 @@ Per la realizzazione del programma utilizziamo l'IDE Arduino. Il codice da utili
 Per utilizzare il programma bisogna prima andare ad installare i package necessari. Innanzitutto, andando su File->Preferenze->URL aggiuntive aggiungiamo il seguente link: https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json (basta copiarlo ed incollarlo) e poi premere ok.
 ![immagine](https://github.com/user-attachments/assets/5e785b63-c82d-4169-a0c9-dfd11ef9b5ab)  
 Poi dal gestore librerie aggiungiamo la libreria ArduinoJson da Benoit Blanchon.  
-![immagine](https://github.com/user-attachments/assets/4c2a865e-923d-491d-96eb-19d51cc2ec52)
+  
+![immagine](https://github.com/user-attachments/assets/29af08e1-7ae9-45dd-b996-c23aa8d89222)
 
 ### Design del circuito
 ![Screenshot 2024-10-10 at 20-01-59 Circuit Design App for Makers- circuito io](https://github.com/user-attachments/assets/ea3fd435-23ee-45e7-9d42-1200cbc30260)
