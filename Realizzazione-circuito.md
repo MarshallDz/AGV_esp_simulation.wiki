@@ -4,9 +4,16 @@ Componenti del circuito:
 * Microcontrollore Esp32 wroom kit
 * Breadboard
 * Led
-* Potenziometro
-* Pulsanti
-* Resistenze 
+* Potenziometro 10kΩ 
+* Pulsanti tipo push 4 terminali
+* Resistenze  
+  
+***
 
+Per realizzare il circuito, posizioniamo nel circuito i 4 led, il catodo di ogni led deve essere collegato ad una resistenza di 220 Ω che poi andrà a GND, l'anodo lo colleghiamo alle porte input dell'esp32. Per scegliere i pin di ingresso ci affidiamo al pinout del microcontrollore, nel nostro caso colleghiamo i led rispettivamente ai pin 17, 5, 18, 19. I pulsanti devono essere collegati alla Vin, a GND attraverso una resistenza da 10 kΩ e un terzo piede viene collegato ad un pin dell'esp32. Colleghiamo i pulsanti ai pin 4 e 16. Il potenziometro ha tre terminali: Vin, GND e OUT. Essendo il potenziometro un input analogico, colleghiamo il terminale OUT (quello mediano) ad un pinout ADC, scegliamo il 34. Infine, colleghiamo alla linea di alimentazione negativa il pin GND dell'esp32 e a quella positiva il pin dei 3.3v. 
 ### Design del circuito
 ![Screenshot 2024-10-10 at 20-01-59 Circuit Design App for Makers- circuito io](https://github.com/user-attachments/assets/ea3fd435-23ee-45e7-9d42-1200cbc30260)
+
+### Pinout esp32 
+![ESP32-Pinout](https://github.com/user-attachments/assets/bbefd015-64c7-40bd-b74e-d9f07a9a162f)
+
