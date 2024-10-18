@@ -5,7 +5,27 @@ Per questo progetto abbiamo deciso di simulare la macchina a stati di un AGV (Au
   
 Per poter replicare il progetto seguire le pagine della wiki per la [realizzazione del circuito](https://github.com/MarshallDz/AGV_esp_simulation/wiki/Realizzazione-circuito) e la [guida sulla parte cloud](https://github.com/MarshallDz/AGV_esp_simulation/wiki/Impostare-l'ambiente-cloud-su-AWS)   
 ## Descrizione della macchina a stati 
-Abbiamo collegato alla scheda esp32 due pulsanti ed un potenziometro. Utilizziamo il primo pulsante per comunicare un evento 'azione', con cui si intende che l'AGV viene richiamato per eseguire delle operazioni che fanno parte del suo processo di lavoro. L'AGV si trova inizialmente nella sua stazione, quando riceve un primo input 'azione' l'AGV si mette in moto per dirigersi verso la stazione di carico. Al secondo input 'azione' l'AGV è arrivato nella stazione di carico e attende di essere caricato. In questo caso l'AGV si attende un input di carico che forniamo utilizzando il potenziometro. Dopo aver girato il potenziometro l'AGV si avvia verso la stazione di scarico. 
+Abbiamo collegato alla scheda esp32 due pulsanti ed un potenziometro. Utilizziamo il primo pulsante per comunicare un evento 'azione', con cui si intende che l'AGV viene richiamato per eseguire delle operazioni che fanno parte del suo processo di lavoro. L'AGV si trova inizialmente nella sua stazione, quando riceve un primo input 'azione' l'AGV si mette in moto per dirigersi verso la stazione di carico. Al secondo input 'azione' l'AGV è arrivato nella stazione di carico e attende di essere caricato. In questo caso l'AGV si attende un input di carico che forniamo utilizzando il potenziometro. Dopo aver girato il potenziometro l'AGV si avvia verso la stazione di scarico. Quando il potenziometro viene messo a zero, quindi girato verso il piede collegato a GND, l'AGV si è scaricato e ritorna in stazione. Termina così la sequenza dell'AGV. 
+
+## Comunicazione con i servizi cloud
+Nel nostro progetto, il circuito collegato all'esp32 rappresenta quindi una sorta di controller per la macchina a stati. Infatti con i Led andiamo a segnalare lo stato corrente dell'AGV, mentre con i pulsanti ed il potenziometro andiamo a registrare degli eventi che causano la transizione degli stati. L'esp32 comunica ad un endpoint creato con AWS API Gateway lo stato corrente e l'input generato, l'api funge da trigger per la funzione lambda che riceve i dati attraverso parametri nella stringa di URL. La funzione in base ai parametri input `current_state` e `input_event` riesce a calcolare il nuovo stato dell'AGV. La `response` della funzione lambda viene restituita all'esp32. Il nuovo stato verra segnalato visivamente. Nella seguente tabella riassumiamo il significato del comportamento di ogni dispositivo del circuito:  
+|Periferica | Comportamento | Significato |
+|----|---------|----------------|
+|Led1|Acceso fisso | L'agv si trova in stazione|
+|Led1|Lampeggiante| L'agv è in movimento verso carico|
+|Led2|Lampeggiante| L'agv è in attesa del carico|
+|Led2|Acceso fisso| L'agv è in attesa di andare allo scarico|
+|Led3|Lampeggiante| L'agv attende di essere scaricato|
+|Led4|Acceso fisso| L'agv è in stato di emergenza|
+
+|Periferica | Evento |Significato |
+|----|---------|----------------|
+|Pulsante1|azione|L'agv viene chiamato|
+|Pulsante2|Emergenza|L'agv entra in stato di emergenza|
+|Potenziometro|carico o scarico|L'agv viene caricato o scaricato in base al valore della resistenza del potenziometro|
+
+
+
 
 ![image](https://github.com/user-attachments/assets/8f5febbc-96dd-4110-bb03-7c1989e7012d)  
   
