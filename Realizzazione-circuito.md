@@ -26,6 +26,9 @@ Per poter caricare il nostro codice nel microcontrollore potrebbe essere necessa
 
 Procediamo scaricando il file .zip in base al sistema operativo. Quando il download sarà terminato sarà necessario estrarre i file ed eseguire l'eseguibile, come da foto. 
 
+Esempio installazione Windows.  
+![Ide_installer](https://github.com/user-attachments/assets/70a1f837-ceaa-40c5-ae54-7354ca559a1c)
+
 ### Design del circuito
 ![Screenshot 2024-10-10 at 20-01-59 Circuit Design App for Makers- circuito io](https://github.com/user-attachments/assets/ea3fd435-23ee-45e7-9d42-1200cbc30260)
 
