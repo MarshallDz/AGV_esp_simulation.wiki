@@ -19,6 +19,13 @@ Poi dal gestore librerie aggiungiamo la libreria ArduinoJson da Benoit Blanchon.
   
 ![immagine](https://github.com/user-attachments/assets/29af08e1-7ae9-45dd-b996-c23aa8d89222)
 
+## Installazione driver 
+Per poter caricare il nostro codice nel microcontrollore potrebbe essere necessario scaricare il driver CP210x per la porta COM. Andiamo quindi nel seguente [link](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads)
+![image](https://github.com/user-attachments/assets/277f8065-0bed-4dc5-87ea-b15b5f80c879)
+
+
+Procediamo scaricando il file .zip in base al sistema operativo. Quando il download sarà terminato sarà necessario estrarre i file ed eseguire l'eseguibile, come da foto. 
+
 ### Design del circuito
 ![Screenshot 2024-10-10 at 20-01-59 Circuit Design App for Makers- circuito io](https://github.com/user-attachments/assets/ea3fd435-23ee-45e7-9d42-1200cbc30260)
 
