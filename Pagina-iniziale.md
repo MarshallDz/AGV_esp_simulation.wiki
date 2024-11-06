@@ -27,8 +27,9 @@ Nel nostro progetto, il circuito collegato all'esp32 rappresenta quindi una sort
 
 
 
-![image](https://github.com/user-attachments/assets/8f5febbc-96dd-4110-bb03-7c1989e7012d)  
+![immagine](https://github.com/user-attachments/assets/8f756011-54b3-4a6a-b30d-5d9d1573c48c)
   
-![image](https://github.com/user-attachments/assets/f3fbb011-aa61-4fd5-8ff7-006c5820447b)
+![immagine](https://github.com/user-attachments/assets/d0491ca3-b045-45f8-9312-96c785fd2355)
+
 
 
