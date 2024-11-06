@@ -4,7 +4,7 @@ La guida fa riferimento all'utilizzo di AWS in lingua italiana.
   
 [Link](https://aws.amazon.com/it/) AWS.  
 # AWS Lambda
-In questa fase andremo a creare due funzioni lambda. Una funzione ci servirà per gestire la logica della macchina a stati dell'AGV, la secondo ci servirà esclusivamente per andare a recuperare l'ultimo stato dell'AGV in cui era stato lasciato. 
+In questa fase andremo a creare due funzioni lambda. Una funzione ci servirà per gestire la logica della macchina a stati dell'AGV, la seconda ci servirà esclusivamente per andare a recuperare l'ultimo stato dell'AGV in cui era stato lasciato. 
 1. Accedere alla console AWS accedendo con il proprio account root;
 2. Digitare `Lambda` nella barra di ricerca in alto a sinistra
 3. Entrati nella console di AWS Lambda, cliccare su `Crea funzione`  
@@ -84,9 +84,10 @@ Ora dobbiamo far "puntare" alle funzioni Lambda il punto di accesso di S3. Segui
 1. Tornare al servizio S3. 
 1. Nel menu verticale di sinistra cliccare su `Punti di accesso oggetto Lambda`.  
 1. Cliccare nel pulsante `Crea punto di accesso per le espressioni Lambda dell'oggetto`. 
-1. Scegliere un nome (es: lambda_access_point) e su Punto di accesso di supporto scegliere il punto di accesso precedentemente creato cliccando su `Sfoglia S3`. 
+1. Scegliere un nome (es: lambda_access_point) e su **Punto di accesso di supporto** scegliere il punto di accesso precedentemente creato cliccando su `Sfoglia S3`. 
 1. Sotto la voce Trasformazione 1 spuntare solo getObject. 
 1. Su funzione Lambda scegliamo la funzione Lambda che controlla la macchina a stati (la prima creata). 
 1. Cliccare in fondo alla pagina `Crea punto di accesso per le espressioni Lambda dell'oggetto`
-
+  
+A questo punto abbiamo terminato la configurazione dell'ambiente cloud. 
 
