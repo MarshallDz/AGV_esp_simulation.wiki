@@ -29,8 +29,10 @@ Nel nostro progetto, il circuito collegato all'esp32 rappresenta quindi una sort
 
 ![immagine](https://github.com/user-attachments/assets/8f756011-54b3-4a6a-b30d-5d9d1573c48c)  
 
-Il fatto che l'AGV una volta scaricato passi immediatamente allo stato 'in stazione' è dovuto ad una limitata quantità di input dell'Esp32 scelta per questo progetto. Infatti avremmo potuto creare una macchina a stati più efficiente permettendo all'AGV di andare allo stato 'navigazione', in modo che da li si potrebbe scegliere di rimandarlo alla stazione di carico oppure in stazione. 
 ![immagine](https://github.com/user-attachments/assets/fc358923-c254-47cc-a607-abd313301c83)
 
+## Limiti del progetto
+- Il fatto che l'AGV una volta scaricato passi immediatamente allo stato 'in stazione' è dovuto ad una limitata quantità di input dell'Esp32 scelta per questo progetto. Infatti avremmo potuto creare una macchina a stati più efficiente permettendo all'AGV di andare allo stato 'navigazione', in modo che da li si potrebbe scegliere di rimandarlo alla stazione di carico oppure in stazione.   
 
+- L'interesse principale del progetto consiste nella comunicazione a servizi cloud di alcuni parametri di sensori collegati ad un microcontrollore. Il progetto necessita pertanto di una connessione wifi. Abbiamo preso in considerazione di espandere il progetto in modo da prevedere un controllo della macchina a stati offline senza AWS. L'idea iniziale era quella di duplicare la logica della gestione della macchina a stati presente nella funzione Lambda all'interno del microcontrollore, cosicché nel caso non fosse stato possibile collegarsi alla rete, la macchina a stati sarebbe potuta essere direttamente controllata in locale. Inoltre anche i logs degli eventi sarebbero stati salvati in locale. Poi, una volta ristabilita la connessione, si sarebbe aggiornato il bucket S3 e ripreso il normale funzionamento con la logica gestita dalla Lambda. Il problema con tutto ciò nasce dal fatto che l'esp32 non ha molta memoria per poter salvare tutti i logs, inoltre anche la comunicazione con il computer risulta complicata, in quanto sarebbe stato necessario avere un ulteriore programma che legge i dati dalla porta seriale, salva i logs, e poi in qualche modo spedirli al bucket S3 per aggiornalo. Il problema sarebbe anche facilmente risolvibile, ma risulterebbe piuttosto insensato. 
 
